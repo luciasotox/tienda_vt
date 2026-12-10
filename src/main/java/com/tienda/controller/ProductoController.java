@@ -28,6 +28,7 @@ public class ProductoController {
     private final CategoriaService categoriaService;
     private final MessageSource messageSource; //para acceder al archivo de mensajes de internalizacion en codigo java
 
+    //http://localhost/producto/listado
     //Get se usa para enviar info que no altera la base de datos. 
     @GetMapping("/listado")
     public String listado(Model model) {
