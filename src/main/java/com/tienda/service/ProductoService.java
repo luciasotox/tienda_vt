@@ -66,7 +66,22 @@ public class ProductoService {
         } catch (DataIntegrityViolationException e) {
             throw new IllegalStateException("No se puede eliminar la categoría, tiene datos asociados");
         }
+    }
 
+    //método - transaccion - pedir a la base de datos la lista de productos
+    @Transactional(readOnly = true)
+    public List<Producto> consulta(double precioInf, double precioSup, int tipo) {
+        switch (tipo) {
+            case 1:
+                return productoRepository.findByPrecioBetweenOrderByPrecioAsc(precioInf, precioSup);
+            case 2:
+                return productoRepository.consultaJPQL(precioInf, precioSup);
+            case 3:
+                return productoRepository.consultaSQL(precioInf, precioSup);
+            default:
+                break;
+        }
+        return null;
     }
 
 }
