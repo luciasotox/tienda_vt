@@ -17,6 +17,7 @@ public interface ProductoRepository extends JpaRepository<Producto, Integer> {
     public List<Producto> findByCategoriaIdCategoriaAndActivoTrueOrderByDescripcionAsc(Integer idCategoria);
     
     //CONSULTAS 3 tipos
+    //Clase 6 y 7
 
     
     //Se crea una consulta "derivada" para recurar los productos que están dentro de un rango de precios, ordenado por precio asc
@@ -28,6 +29,7 @@ public interface ProductoRepository extends JpaRepository<Producto, Integer> {
     @Query(value="SELECT p FROM Producto p WHERE p.precio BETWEEN :precioInf AND :precioSup ORDER BY p.precio ASC")
     public List<Producto> consultaJPQL(@Param("precioInf") double precioInf, @Param("precioSup") double precioSup);
     
+    
     //Solucion si quiero desempeño o no preocuparme para diferente motores de BDs
     //Se crea una consulta "SQL" para recurar los productos que están dentro de un rango de precios, ordenado por precio asc
     //esta sentencia se traslada a l BD y se ejecuta en el motor de la BD
@@ -37,5 +39,9 @@ public interface ProductoRepository extends JpaRepository<Producto, Integer> {
     public List<Producto> consultaSQL(@Param("precioInf") double precioInf, @Param("precioSup") double precioSup);
     
     
+    //Práctica #2 - Consultar la categoria
+    //Se crea una consulta "JPQL" para recuperar los productos activos de una categoria, ordenados por descripcion
+    @Query(value="SELECT p FROM Producto p WHERE p.categoria.idCategoria = :idCategoria AND p.activo = true ORDER BY p.descripcion ASC")
+    public List<Producto> consultaJPQLPorCategoria(@Param("idCategoria") Integer idCategoria);
     
 }

@@ -84,4 +84,11 @@ public class ProductoService {
         return null;
     }
 
+    //Tarea #2 - Consultar x categoría
+    //método - transaccion - pedir a la base de datos los productos de una categoria
+    @Transactional(readOnly = true)
+    public List<Producto> consultaJPQLPorCategoria(Integer idCategoria) {
+        return productoRepository.consultaJPQLPorCategoria(idCategoria);
+    }
+
 }

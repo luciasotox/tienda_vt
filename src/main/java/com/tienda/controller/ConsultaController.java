@@ -1,9 +1,11 @@
 package com.tienda.controller;
 
 import com.tienda.domain.Producto;
+import com.tienda.domain.Categoria;
 import com.tienda.service.CategoriaService;
 import com.tienda.service.ProductoService;
 import jakarta.validation.Valid;
+import java.util.List;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
@@ -12,6 +14,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -66,6 +69,24 @@ public class ConsultaController {
         model.addAttribute("productos", productos);
         model.addAttribute("precioInf", precioInf);
         model.addAttribute("precioSup", precioSup);
+        return "consultas/listado";
+    }
+
+    //Tarea 2
+    //Se agregan las categorias activas al modelo para mostrarlas en el formulario
+    @ModelAttribute("categorias")
+    public List<Categoria> categorias() {
+        return categoriaService.getCategorias(true);
+    }
+
+    //ruta de la consulta JPQL por categoria
+    @PostMapping("/consultaCategoria")
+    public String consultaPorCategoria(
+            @RequestParam() Integer idCategoria,
+            Model model) {
+        var productos = productoService.consultaJPQLPorCategoria(idCategoria);
+        model.addAttribute("productos", productos);
+        model.addAttribute("idCategoriaSeleccionada", idCategoria);
         return "consultas/listado";
     }
 

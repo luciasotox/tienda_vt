@@ -68,10 +68,31 @@
     <div th:replace="~{consultas/fragmentos :: frmConsulta('primary',#{consultas.derivadas},1)}"/>
     <div th:replace="~{consultas/fragmentos :: frmConsulta('warning',#{consultas.jpql},2)}"/>
     <div th:replace="~{consultas/fragmentos :: frmConsulta('success',#{consultas.sql},3)}"/>
-    <div class='card p-3'>
-        <div class='card-header bg-danger'>
-            <h5>Acá va su práctica #2</h5>
-        </div>
+    <!-- Tarea 2 -->
+    <div class="card p-3">
+        <form method="post" th:action="@{/consultas/consultaCategoria}" class="was-validated">
+            <div class="card-header bg-danger text-center text-white">
+                <h5>Consulta JPQL por categoría</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label for="idCategoria">Categoría</label>
+                    <select id="idCategoria" name="idCategoria" class="form-select" required>
+                        <option value="" disabled selected>Seleccione una categoría</option>
+                        <option th:each="c : ${categorias}"
+                                th:value="${c.idCategoria}"
+                                th:selected="${idCategoriaSeleccionada != null and idCategoriaSeleccionada.equals(c.idCategoria)}">
+                            [[${c.descripcion}]]
+                        </option>
+                    </select>
+                </div>
+            </div>
+            <div class="card-footer text-center">
+                <button type="submit" class="btn btn-danger text-white">
+                    <i class="fa-solid fa-magnifying-glass"></i> Consultar por categoría
+                </button>
+            </div>
+        </form>
     </div>
 </section>
 
